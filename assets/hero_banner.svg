@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" width="1000" height="260">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="50%" stop-color="#111a33"/>
+      <stop offset="100%" stop-color="#1a1038"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="260" rx="18" fill="url(#bg)"/>
+  <rect x="1.5" y="1.5" width="997" height="257" rx="17" fill="none" stroke="url(#accent)" stroke-opacity="0.45" stroke-width="1.5"/>
+  <!-- Subtle grid -->
+  <g stroke="#38bdf8" stroke-opacity="0.07" stroke-width="1">
+    <line x1="0" y1="65" x2="1000" y2="65"/><line x1="0" y1="130" x2="1000" y2="130"/><line x1="0" y1="195" x2="1000" y2="195"/>
+    <line x1="200" y1="0" x2="200" y2="260"/><line x1="400" y1="0" x2="400" y2="260"/><line x1="600" y1="0" x2="600" y2="260"/><line x1="800" y1="0" x2="800" y2="260"/>
+  </g>
+  <!-- Star emblem -->
+  <g transform="translate(88, 125)">
+    <circle r="44" fill="url(#glow)" stroke="url(#accent)" stroke-width="2"/>
+    <polygon points="0,-28 8,-9 28,-9 12,4 18,24 0,12 -18,24 -12,4 -28,-9 -8,-9" fill="url(#accent)"/>
+  </g>
+  <!-- Title -->
+  <text x="158" y="96" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="44" font-weight="800" fill="#f8fafc" letter-spacing="-0.5">patrickstar-mini</text>
+  <rect x="520" y="64" width="136" height="28" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.6"/>
+  <text x="588" y="83" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" fill="#38bdf8">PyTorch 2.x</text>
+  <text x="158" y="134" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="19" fill="#cbd5e1">Minimal, Reproducible Chunk-Based Heterogeneous Training Engine (arXiv:2108.05818)</text>
+  <!-- 3 KPI pills -->
+  <g transform="translate(158, 162)">
+    <rect x="0" y="0" width="248" height="58" rx="10" fill="#0f172a" stroke="#22c55e" stroke-opacity="0.55"/>
+    <text x="16" y="24" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#94a3b8">SINGLE 72 GiB GPU</text>
+    <text x="16" y="46" font-family="-apple-system,Segoe UI,sans-serif" font-size="19" font-weight="800" fill="#4ade80">30.39B LLM · 6.8× VRAM</text>
+
+    <rect x="266" y="0" width="256" height="58" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.55"/>
+    <text x="282" y="24" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#94a3b8">BELADY'S OPT (13B STEADY)</text>
+    <text x="282" y="46" font-family="-apple-system,Segoe UI,sans-serif" font-size="19" font-weight="800" fill="#38bdf8">-85.7% PCIe H2D Traffic</text>
+
+    <rect x="540" y="0" width="248" height="58" rx="10" fill="#0f172a" stroke="#a855f7" stroke-opacity="0.55"/>
+    <text x="556" y="24" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#94a3b8">16 GiB TIGHT CAP</text>
+    <text x="556" y="46" font-family="-apple-system,Segoe UI,sans-serif" font-size="19" font-weight="800" fill="#c084fc">7B OOM → 12.83 GiB PASS</text>
+  </g>
+</svg>

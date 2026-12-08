@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 340" width="980" height="340">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="h2dbar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="980" height="340" rx="16" fill="url(#bg2)" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="32" y="40" font-family="-apple-system,Segoe UI,sans-serif" font-size="20" font-weight="800" fill="#f8fafc">RuntimeMemTracer + Belady's OPT Dynamics (Real 13.02B Trace on 1× 72 GiB GPU)</text>
+  <text x="32" y="62" font-family="-apple-system,Segoe UI,sans-serif" font-size="13" fill="#94a3b8">After Iter-0 warm-up profiling, Belady's OPT slashes PCIe H2D traffic by 85.7% while Hybrid AdamW auto-fills GPU margin</text>
+
+  <!-- Left Panel: H2D Traffic & Evictions -->
+  <g transform="translate(32, 82)">
+    <rect x="0" y="0" width="460" height="232" rx="12" fill="#0f172a" stroke="#1e293b"/>
+    <text x="18" y="26" font-family="-apple-system,Segoe UI,sans-serif" font-size="14.5" font-weight="700" fill="#e2e8f0">PCIe H2D Transfer per Step (GiB)</text>
+    <!-- Baseline axis -->
+    <line x1="40" y1="185" x2="430" y2="185" stroke="#334155" stroke-width="1.5"/>
+
+    <!-- Step 0: 55.0 GiB -> height 125 -->
+    <rect x="75" y="60" width="76" height="125" rx="6" fill="url(#h2dbar)" opacity="0.75"/>
+    <text x="113" y="52" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="13" font-weight="700" fill="#94a3b8">55.0 GiB</text>
+    <text x="113" y="203" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="12" fill="#cbd5e1">Step 0 (Warm-up)</text>
+    <text x="113" y="220" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#64748b">297 evictions</text>
+
+    <!-- Step 1: 32.0 GiB -> height 73 -->
+    <rect x="195" y="112" width="76" height="73" rx="6" fill="url(#h2dbar)" opacity="0.9"/>
+    <text x="233" y="104" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="13" font-weight="700" fill="#38bdf8">32.0 GiB</text>
+    <text x="233" y="203" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="12" fill="#cbd5e1">Step 1 (Transition)</text>
+    <text x="233" y="220" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#64748b">48 evictions</text>
+
+    <!-- Step 2: 7.88 GiB -> height 18 -->
+    <rect x="315" y="167" width="76" height="18" rx="4" fill="#22c55e"/>
+    <text x="353" y="159" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="13.5" font-weight="800" fill="#4ade80">7.88 GiB</text>
+    <rect x="304" y="118" width="98" height="24" rx="12" fill="#052e16" stroke="#22c55e"/>
+    <text x="353" y="134" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="800" fill="#4ade80">-85.7% H2D</text>
+    <text x="353" y="203" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="12" fill="#cbd5e1">Step 2 (Steady)</text>
+    <text x="353" y="220" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#4ade80">46 evictions</text>
+  </g>
+
+  <!-- Right Panel: Hybrid AdamW Split + Loss Convergence -->
+  <g transform="translate(510, 82)">
+    <rect x="0" y="0" width="438" height="232" rx="12" fill="#0f172a" stroke="#1e293b"/>
+    <text x="18" y="26" font-family="-apple-system,Segoe UI,sans-serif" font-size="14.5" font-weight="700" fill="#e2e8f0">Hybrid CPU-GPU AdamW Auto-Placement (203 Chunks)</text>
+
+    <!-- Stacked bar -->
+    <rect x="18" y="44" width="136" height="32" rx="6" fill="#22c55e"/>
+    <rect x="158" y="44" width="262" height="32" rx="6" fill="#6366f1"/>
+    <text x="86" y="64" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="800" fill="#052e16">69 GPU (34%)</text>
+    <text x="289" y="64" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#eef2ff">134 CPU Overflow (66%)</text>
+    <text x="18" y="94" font-family="-apple-system,Segoe UI,sans-serif" font-size="12" fill="#94a3b8">GPU margin space automatically filled after Iter-0; peak VRAM locked at 55.01 / 56.0 GiB</text>
+
+    <!-- Loss & Step Time box -->
+    <line x1="18" y1="112" x2="420" y2="112" stroke="#1e293b"/>
+    <text x="18" y="136" font-family="-apple-system,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#e2e8f0">Measured Training Convergence (13.02B)</text>
+    <g transform="translate(18, 150)" font-family="ui-monospace,Menlo,monospace" font-size="12.5">
+      <rect x="0" y="0" width="126" height="62" rx="8" fill="#1e293b"/>
+      <text x="12" y="22" fill="#94a3b8">Step 0</text>
+      <text x="12" y="42" fill="#f8fafc" font-weight="700">11.3978</text>
+      <text x="12" y="56" font-size="10.5" fill="#64748b">40.18 s · 31.7G</text>
+
+      <rect x="138" y="0" width="126" height="62" rx="8" fill="#1e293b"/>
+      <text x="150" y="22" fill="#94a3b8">Step 1</text>
+      <text x="150" y="42" fill="#38bdf8" font-weight="700">11.3901</text>
+      <text x="150" y="56" font-size="10.5" fill="#64748b">39.94 s · 55.0G</text>
+
+      <rect x="276" y="0" width="126" height="62" rx="8" fill="#052e16" stroke="#22c55e" stroke-opacity="0.6"/>
+      <text x="288" y="22" fill="#86efac">Step 2</text>
+      <text x="288" y="42" fill="#4ade80" font-weight="800">11.3364 ↓</text>
+      <text x="288" y="56" font-size="10.5" fill="#86efac">35.93 s · 55.0G</text>
+    </g>
+  </g>
+</svg>

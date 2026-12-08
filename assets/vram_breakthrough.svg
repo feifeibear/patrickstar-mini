@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420">
+  <defs>
+    <linearGradient id="cardbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="psbar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+    <linearGradient id="oombar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+  </defs>
+  <rect width="980" height="420" rx="16" fill="url(#cardbg)" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="34" y="42" font-family="-apple-system,Segoe UI,sans-serif" font-size="21" font-weight="800" fill="#f8fafc">Breaking the Single-GPU VRAM Wall (RTX 5000 Pro 72 GiB · LLaMA SwiGLU + SDPA)</text>
+  <text x="34" y="65" font-family="-apple-system,Segoe UI,sans-serif" font-size="13.5" fill="#94a3b8">Mixed-precision model state footprint vs. measured peak GPU allocated memory (lower is better; red = CUDA OOM)</text>
+
+  <!-- Legend -->
+  <g transform="translate(34, 82)" font-family="-apple-system,Segoe UI,sans-serif" font-size="12.5" fill="#cbd5e1">
+    <rect x="0" y="0" width="14" height="14" rx="3" fill="#334155"/>
+    <text x="20" y="12">Mixed-Prec State Demand (~16 B/param)</text>
+    <rect x="275" y="0" width="14" height="14" rx="3" fill="url(#oombar)"/>
+    <text x="295" y="12">Standard PyTorch BF16 + AdamW (OOM)</text>
+    <rect x="555" y="0" width="14" height="14" rx="3" fill="url(#psbar)"/>
+    <text x="575" y="12">patrickstar-mini Peak Alloc (PASS)</text>
+  </g>
+
+  <!-- Row 1: 7B @ 16 GiB cap -->
+  <g transform="translate(34, 120)">
+    <rect x="0" y="0" width="912" height="84" rx="12" fill="#0f172a" stroke="#1e293b"/>
+    <text x="18" y="28" font-family="-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="700" fill="#f1f5f9">LLaMA-7B (6.74B)</text>
+    <text x="18" y="48" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#94a3b8">16 GiB Hard VRAM Cap</text>
+    <text x="18" y="68" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#64748b">~108 GiB FP32-master states</text>
+
+    <!-- Bars area x=230..890 (width=660 => scale ~ 1.32 px/GiB, or zoomed per row? Use consistent log/broken or clean relative bars with explicit numbers!) -->
+    <!-- Standard PyTorch OOM bar -->
+    <rect x="235" y="14" width="210" height="22" rx="5" fill="url(#oombar)"/>
+    <text x="245" y="29" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#fff">CUDA OOM @ 15.87 / 16.00 GiB (backward crash)</text>
+    <!-- PatrickStar PASS bar -->
+    <rect x="235" y="46" width="168" height="24" rx="5" fill="url(#psbar)"/>
+    <text x="412" y="62" font-family="ui-monospace,Menlo,monospace" font-size="12.5" font-weight="700" fill="#4ade80">PASS · 12.83 GiB alloc (13.71 reserved) · Loss 11.24→11.13</text>
+  </g>
+
+  <!-- Row 2: 13B @ 72 GiB single GPU -->
+  <g transform="translate(34, 218)">
+    <rect x="0" y="0" width="912" height="84" rx="12" fill="#0f172a" stroke="#1e293b"/>
+    <text x="18" y="28" font-family="-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="700" fill="#f1f5f9">LLaMA-13B (13.02B)</text>
+    <text x="18" y="48" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#94a3b8">1× 72 GiB RTX 5000 Pro</text>
+    <text x="18" y="68" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#64748b">~208 GiB FP32-master states</text>
+
+    <rect x="235" y="14" width="380" height="22" rx="5" fill="url(#oombar)"/>
+    <text x="245" y="29" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#fff">CUDA OOM @ 71.08 / 71.12 GiB (AdamW exp_avg_sq crash)</text>
+
+    <rect x="235" y="46" width="294" height="24" rx="5" fill="url(#psbar)"/>
+    <text x="538" y="62" font-family="ui-monospace,Menlo,monospace" font-size="12.5" font-weight="700" fill="#4ade80">PASS · 55.01 GiB alloc · 69 GPU / 134 CPU OS</text>
+  </g>
+
+  <!-- Row 3: 30B @ 72 GiB single GPU -->
+  <g transform="translate(34, 316)">
+    <rect x="0" y="0" width="912" height="84" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.5"/>
+    <text x="18" y="28" font-family="-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="800" fill="#38bdf8">LLaMA-30B (30.39B)</text>
+    <text x="18" y="48" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#cbd5e1">1× 72 GiB RTX 5000 Pro</text>
+    <text x="18" y="68" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#38bdf8">~486 GiB states (6.8× GPU!)</text>
+
+    <rect x="235" y="14" width="655" height="22" rx="5" fill="url(#oombar)"/>
+    <text x="245" y="29" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#fff">CUDA OOM · Impossible in Standard PyTorch (requires ~486 GiB VRAM = 6.8× physical GPU)</text>
+
+    <rect x="235" y="46" width="299" height="24" rx="5" fill="url(#psbar)"/>
+    <text x="543" y="62" font-family="ui-monospace,Menlo,monospace" font-size="12.5" font-weight="800" fill="#4ade80">PASS · 55.94 GiB alloc · 70 GPU / 213 CPU OS</text>
+  </g>
+</svg>
